@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🎢</text></svg>">
+<title>Изненада за теб!</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#eef2f5;--ink:#1c2b39;--muted:#55697a;--accent:#b8691a;--card:#ffffff;--line:#c6d1da;--btn-bg:#1c2b39;--btn-fg:#ffffff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121c27;--ink:#f2efe8;--muted:#9fb0bf;--accent:#f0b45a;--card:#1b2836;--line:#2f4254;--btn-bg:#f0b45a;--btn-fg:#1a1204;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121c27;--ink:#f2efe8;--muted:#9fb0bf;--accent:#f0b45a;--card:#1b2836;--line:#2f4254;--btn-bg:#f0b45a;--btn-fg:#1a1204;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+main{max-width:620px;margin:0 auto;padding:20px 18px 48px}
+.photo{margin:0;border-radius:6px;overflow:hidden}
+.photo img{display:block;width:100%;height:auto}
+h1{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(2.6rem,12vw,4rem);line-height:1.05;margin:28px 0 10px;letter-spacing:-.01em}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 32px;max-width:34ch}
+.note{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:1.2rem;line-height:1.55;border-left:3px solid var(--accent);padding:2px 0 2px 18px;margin:0 0 36px}
+.note p{margin:0 0 10px}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ticket-top{padding:24px 22px 20px}
+.kind{margin:0;color:var(--muted);font-size:.95rem}
+.value{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:3.2rem;line-height:1.1;margin:4px 0 0}
+.tear{border-top:2px dashed var(--line);margin:0 14px}
+.ticket-bottom{display:flex;gap:18px;align-items:center;padding:20px 22px 24px;flex-wrap:wrap}
+.ticket-bottom img{width:112px;height:auto;border-radius:6px;background:#fff;padding:4px}
+.fields{flex:1;min-width:180px}
+.label{font-size:.85rem;color:var(--muted);margin:0}
+.date{margin:0 0 12px;font-weight:600}
+.code{font:inherit;font-weight:700;font-size:1.05rem;letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;width:100%;text-align:left}
+.code:focus-visible,.go:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:.85rem;color:var(--muted);margin:6px 0 0;min-height:1.3em}
+.go{display:block;text-align:center;text-decoration:none;font-weight:700;background:var(--btn-bg);color:var(--btn-fg);padding:15px 20px;border-radius:10px;margin-top:20px}
+.foot{color:var(--muted);font-size:.85rem;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<figure class="photo"><img src="hero.jpg" alt="Phantasialand във вечерна светлина"></figure>
+<h1>Изненада! 🎉</h1>
+<p class="lead">Няма повредена пратка. Има подарък, който те чака.</p>
+
+<div class="note" lang="nl">
+<p>Gefeliciteerd met je verjaardag, onze lieve dochter!</p>
+<p>We wensen je bovenal heel veel gezondheid, geluk en liefde! Moge deze voucher je onvergetelijke momenten en prachtige ervaringen bezorgen.</p>
+</div>
+
+<section class="ticket" aria-label="Подаръчен ваучер">
+<div class="ticket-top">
+<p class="kind">Подаръчен ваучер: един ден във Phantasialand</p>
+<p class="value">150,00 €</p>
+</div>
+<div class="tear"></div>
+<div class="ticket-bottom">
+<img src="qr.png" alt="QR код на ваучера">
+<div class="fields">
+<p class="label">Дата на издаване</p>
+<p class="date">16.11.2026</p>
+<p class="label">Код на ваучера</p>
+<button class="code" id="code" type="button" aria-describedby="hint">KNFTC-VA56PUXSA9</button>
+<p class="hint" id="hint" aria-live="polite">Докосни кода, за да го копираш</p>
+</div>
+</div>
+</section>
+
+<a class="go" href="https://www.phantasialand.de/en/redeem-voucher" target="_blank" rel="noopener">Използвай ваучера</a>
+<p class="foot">Ваучерът важи и за храна и сувенири в парка. Въпроси: shop@phantasialand.de</p>
+</main>
+<script>
+(function(){
+var b=document.getElementById('code'),h=document.getElementById('hint'),t=b.textContent;
+b.addEventListener('click',function(){
+var ok=function(){h.textContent='Кодът е копиран ✓'};
+var fail=function(){h.textContent='Задръж върху кода, за да го копираш'};
+try{navigator.clipboard.writeText(t).then(ok,fail)}catch(e){fail()}
+});
+})();
+</script>
+</body>
+</html>
